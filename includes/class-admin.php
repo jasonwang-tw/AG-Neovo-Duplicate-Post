@@ -52,6 +52,8 @@ final class Admin {
             'copy_posts' => current_user_can( 'copy_posts' ),
             'create_posts' => $post && current_user_can( $post->cap->create_posts ),
             'create_pages' => $page && current_user_can( $page->cap->create_posts ),
+            'product_copy_active' => class_exists( ProductCopy::class ) && ! Plugin::legacy_active() && ProductCopy::ready() && has_filter( 'post_row_actions', [ ProductCopy::class, 'row_actions' ] ) !== false,
+            'copy_products' => class_exists( ProductCopy::class ) && ProductCopy::ready() && current_user_can( apply_filters( 'woocommerce_duplicate_product_capability', 'manage_woocommerce' ) ) && current_user_can( 'edit_products' ),
             'polylang' => function_exists( 'pll_get_post_language' ) && function_exists( 'pll_set_post_language' ),
         ];
     }
@@ -90,11 +92,14 @@ final class Admin {
             </tbody></table>
             <h2 id="agneovo-duplicate-scope" tabindex="-1"><?php echo esc_html( $sections['scope'] ); ?></h2>
             <table class="form-table" role="presentation"><tbody>
-                <?php self::row( __( 'Supported content', 'agneovo-duplicate-post' ), __( 'Posts and pages only. Every copy is a new draft.', 'agneovo-duplicate-post' ) ); ?>
+                <?php self::row( __( 'Supported content', 'agneovo-duplicate-post' ), __( 'Posts, pages and WooCommerce products. Every product or post copy is a draft.', 'agneovo-duplicate-post' ) ); ?>
                 <?php self::row( __( 'Available actions', 'agneovo-duplicate-post' ), __( 'Clone returns to the list; New Draft opens the new draft for editing. Both create a draft.', 'agneovo-duplicate-post' ) ); ?>
-                <?php self::row( __( 'Bulk limit', 'agneovo-duplicate-post' ), sprintf( __( 'Up to %d items per batch.', 'agneovo-duplicate-post' ), $info['limit'] ) ); ?>
-                <?php self::row( __( 'Outside the scope', 'agneovo-duplicate-post' ), __( 'Products, orders, coupons, ACF field groups, and rewrite or republish operations are not included. Products and ACF groups use their own native duplicate actions.', 'agneovo-duplicate-post' ) ); ?>
+                <?php self::row( __( 'Post and page bulk limit', 'agneovo-duplicate-post' ), sprintf( __( 'Up to %d items per batch.', 'agneovo-duplicate-post' ), $info['limit'] ) ); ?>
+                <?php self::row( __( 'Outside the scope', 'agneovo-duplicate-post' ), __( 'Orders, coupons, ACF field groups, and rewrite or republish operations are not included. ACF groups use their own native duplicate actions.', 'agneovo-duplicate-post' ) ); ?>
             </tbody></table>
+            <p><?php esc_html_e( 'In the product list, Clone offers current language, all languages, or selected existing languages. Multiple copies form a new linked translation group. The source group is unchanged.', 'agneovo-duplicate-post' ); ?></p>
+            <p><?php echo esc_html( $info['product_copy_active'] ? __( 'Product language selection is active.', 'agneovo-duplicate-post' ) : __( 'Product language selection is unavailable; the native WooCommerce action is retained.', 'agneovo-duplicate-post' ) ); ?></p>
+            <p><?php esc_html_e( 'Product copies default to no categories. You may select source-language categories; their translations are required for every copied language. Creation time is always the current copy time.', 'agneovo-duplicate-post' ); ?></p>
             <h2 id="agneovo-duplicate-data" tabindex="-1"><?php echo esc_html( $sections['data'] ); ?></h2>
             <table class="form-table" role="presentation"><tbody>
                 <?php self::row( __( 'Content and fields', 'agneovo-duplicate-post' ), __( 'Keep title, content, excerpt, ACF values and field references, featured image ID, template, post format, parent, menu order, and comment or ping settings.', 'agneovo-duplicate-post' ) ); ?>
@@ -109,6 +114,7 @@ final class Admin {
                 <?php self::row( __( 'Copy capability (copy_posts)', 'agneovo-duplicate-post' ), $info['copy_posts'] ? __( 'Available', 'agneovo-duplicate-post' ) : __( 'Not available', 'agneovo-duplicate-post' ) ); ?>
                 <?php self::row( __( 'Create post drafts', 'agneovo-duplicate-post' ), $info['create_posts'] ? __( 'Available', 'agneovo-duplicate-post' ) : __( 'Not available', 'agneovo-duplicate-post' ) ); ?>
                 <?php self::row( __( 'Create page drafts', 'agneovo-duplicate-post' ), $info['create_pages'] ? __( 'Available', 'agneovo-duplicate-post' ) : __( 'Not available', 'agneovo-duplicate-post' ) ); ?>
+                <?php self::row( __( 'Create product drafts', 'agneovo-duplicate-post' ), $info['copy_products'] ? __( 'Available', 'agneovo-duplicate-post' ) : __( 'Not available', 'agneovo-duplicate-post' ) ); ?>
             </tbody></table>
             <?php if ( ! $info['copy_posts'] ) : ?><div class="notice notice-warning inline"><p><?php esc_html_e( 'Your account lacks copy_posts. Ask an administrator to review the existing permissions; this page does not change roles or grant access.', 'agneovo-duplicate-post' ); ?></p></div><?php endif; ?>
             <h2 id="agneovo-duplicate-help" tabindex="-1"><?php echo esc_html( $sections['help'] ); ?></h2>
@@ -118,6 +124,7 @@ final class Admin {
                 <li><?php esc_html_e( 'Review the new draft, including ACF fields, terms, images, language and URL, before publishing. The source content remains unchanged.', 'agneovo-duplicate-post' ); ?></li>
                 <li><?php esc_html_e( 'To return to Yoast, activate Yoast Duplicate Post first. This plugin then stands by. Keep existing drafts and source content; no data migration is needed.', 'agneovo-duplicate-post' ); ?></li>
             </ol>
+            <p><?php esc_html_e( 'Product copies use WooCommerce and Polylang for WooCommerce rules, including unique SKUs, cleared global product identifiers and copied variations. The product editor copy action remains native.', 'agneovo-duplicate-post' ); ?></p>
             <p><a class="button" href="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>"><?php esc_html_e( 'Open Posts', 'agneovo-duplicate-post' ); ?></a>
                 <?php if ( current_user_can( 'edit_pages' ) ) : ?><a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=page' ) ); ?>"><?php esc_html_e( 'Open Pages', 'agneovo-duplicate-post' ); ?></a><?php endif; ?>
             </p>

@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: AG Neovo Duplicate Post 1.1.0\nLanguage: zh_TW\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: AG Neovo Duplicate Post 1.1.0\nLanguage: zh_TW\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\nPO-Revision-Date: 2026-12-07 00:00+0000\nLast-Translator: AG Neovo\nLanguage-Team: AG Neovo\nMIME-Version: 1.0\n"
 
 msgid "Clone"
 msgstr "複製"
@@ -181,3 +181,99 @@ msgstr "目前帳號缺少 copy_posts，請管理員檢查既有權限；本頁�
 
 msgid "Your account permissions"
 msgstr "目前帳號權限"
+
+msgid "Copy product"
+msgstr "複製商品"
+
+msgid "Site language"
+msgstr "網站語系"
+
+msgid "Copy current language"
+msgstr "複製目前語系"
+
+msgid "Copy all languages"
+msgstr "複製所有語系"
+
+msgid "Copy selected languages"
+msgstr "複製勾選的語系"
+
+msgid "Existing product languages"
+msgstr "商品現有語系"
+
+msgid "Copies are drafts. Multiple language copies form a new linked group; the original products stay unchanged."
+msgstr "副本皆為草稿；多個語系副本會組成新的連動群組，原商品保持不變。"
+
+msgid "Select at least one language."
+msgstr "請至少勾選一個語系。"
+
+msgid "Create drafts"
+msgstr "建立草稿"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Choose a valid copy scope."
+msgstr "請選擇有效的複製範圍。"
+
+msgid "Select at least one valid product language."
+msgstr "請至少勾選一個商品現有的有效語系。"
+
+msgid "Posts, pages and WooCommerce products. Every product or post copy is a draft."
+msgstr "支援文章、頁面及 WooCommerce 商品；副本皆為草稿。"
+
+msgid "Orders, coupons, ACF field groups, and rewrite or republish operations are not included. ACF groups use their own native duplicate actions."
+msgstr "不包含訂單、優惠券、ACF 欄位群組及重寫／重新發佈；ACF 群組沿用原生複製功能。"
+
+msgid "Post and page bulk limit"
+msgstr "文章／頁面批次上限"
+
+msgid "In the product list, Clone offers current language, all languages, or selected existing languages. Multiple copies form a new linked translation group. The source group is unchanged."
+msgstr "商品清單的「複製」可選目前語系、所有語系或勾選現有語系；多語系副本形成新的連動群組，原商品群組不變。"
+
+msgid "Product language selection is active."
+msgstr "商品語系選擇已接管。"
+
+msgid "Product language selection is unavailable; the native WooCommerce action is retained."
+msgstr "商品語系選擇目前不可用，保留 WooCommerce 原生操作。"
+
+msgid "Create product drafts"
+msgstr "建立商品草稿"
+
+msgid "Product copies use WooCommerce and Polylang for WooCommerce rules, including unique SKUs, cleared global product identifiers and copied variations. The product editor copy action remains native."
+msgstr "商品副本沿用 WooCommerce 與 Polylang for WooCommerce 規則，包括唯一 SKU、清空全球商品識別碼及複製變體；商品編輯頁的複製入口仍為原生功能。"
+
+msgid "Product categories"
+msgstr "商品分類"
+
+msgid "No categories"
+msgstr "不帶分類"
+
+msgid "Choose categories"
+msgstr "選擇分類"
+
+msgid "Available product categories"
+msgstr "可選商品分類"
+
+msgid "Select at least one category."
+msgstr "請至少勾選一個分類。"
+
+msgid "Categories are selected in the source language and mapped to each copied language. Missing translations must be resolved before copying."
+msgstr "分類以來源語系選擇，並對應至各副本語系；分類缺少對應翻譯時，請先補齊或改選不帶分類。"
+
+msgid "Creation time is the time of this copy operation, including translated copies and variations."
+msgstr "商品、各語系副本與變體的建立時間，皆以本次實際複製時間為準。"
+
+msgid "Choose a valid category option."
+msgstr "請選擇有效的分類處理方式。"
+
+msgid "Select at least one valid product category."
+msgstr "請至少勾選一個來源語系的有效商品分類。"
+
+msgid "Category \"%1$s\" has no translation for \"%2$s\". Choose another category or no categories."
+msgstr "分類「%1$s」缺少「%2$s」的對應翻譯，請改選分類或選擇不帶分類。"
+
+msgid "Product copies default to no categories. You may select source-language categories; their translations are required for every copied language. Creation time is always the current copy time."
+msgstr "商品副本預設不帶分類；可勾選來源語系分類，每個副本語系都須有對應的分類翻譯。建立時間一律為本次實際複製時間。"
+
+msgid "You cannot assign product categories."
+msgstr "你沒有指派商品分類的權限。"

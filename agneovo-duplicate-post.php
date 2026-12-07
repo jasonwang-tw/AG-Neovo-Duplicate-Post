@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: AG Neovo Duplicate Post
- * Description: Copy posts and pages to drafts while preserving content, custom fields and language.
- * Version: 1.1.0
+ * Description: Copy posts, pages and WooCommerce products to drafts with language selection.
+ * Version: 1.3.0
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * Text Domain: agneovo-duplicate-post
@@ -22,6 +22,7 @@ final class Plugin {
         // Defer to Yoast until the replacement has been verified and switched over.
         if ( self::legacy_active() ) { return; }
         add_action( 'init', [ __CLASS__, 'translations' ] );
+        ProductCopy::boot();
         add_filter( 'post_row_actions', [ __CLASS__, 'row_actions' ], 20, 2 );
         add_filter( 'page_row_actions', [ __CLASS__, 'row_actions' ], 20, 2 );
         add_action( 'admin_action_' . self::ACTION, [ __CLASS__, 'handle' ] );
@@ -203,6 +204,7 @@ final class Plugin {
     }
 }
 
+require_once __DIR__ . '/includes/class-product-copy.php';
 require_once __DIR__ . '/includes/class-admin.php';
 Admin::register();
 
